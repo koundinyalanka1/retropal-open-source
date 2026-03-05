@@ -1,6 +1,6 @@
 # RetroPal Open Source Components
 
-This repository contains the source code, build scripts, and modifications for the open-source emulator cores used by the **RetroPal** Android application. 
+This repository contains the source code, build scripts, native wrappers, and modifications for the open-source emulator cores used by the **RetroPal** Android application. 
 
 In compliance with the GNU General Public License (GPL) and other applicable open-source licenses, we are providing the source code and build instructions used to compile the emulator cores bundled with RetroPal.
 
@@ -21,11 +21,16 @@ The following emulator cores are used. Source code for each can be found in the 
   * Upstream: [https://github.com/libretro/libretro-fceumm.git](https://github.com/libretro/libretro-fceumm.git)
   * License: GNU General Public License v2 (GPL-2.0)
 
+## YAGE Libretro Wrappers
+To interface the Dart/Flutter frontend of RetroPal with the C/C++ libretro cores, this repository also includes the custom `yage_libretro` bindings (`native/yage_libretro.c` and `native/yage_libretro.h`).
+
+These files are provided under the GPLv2 license to comply with the copyleft requirements of the FCEUmm core and the GPL components of the other cores they dynamically link against.
+
 ## Scope of this Repository
 
-**Please note:** This repository *only* contains the source code and build scripts for the open-source emulator cores and libretro wrappers. 
+**Please note:** This repository *only* contains the source code, build scripts, and native wrappers for the open-source emulator cores. 
 
-The proprietary Android/Flutter application code, user interfaces, art assets, and related services of RetroPal are **not** part of this repository. This repository exists solely to satisfy the open-source licensing requirements of the underlying emulator engines.
+The proprietary Android/Flutter application code (Dart files), user interfaces, art assets, and related cloud services of RetroPal are **not** part of this repository. This repository exists solely to satisfy the open-source licensing requirements of the underlying emulator engines.
 
 ## Build Instructions (Android)
 
@@ -44,4 +49,6 @@ Alternatively, you can fetch the pre-built nightly binaries automatically using 
 
 ## License
 
-The code within this repository retains the original licenses of their respective authors. Please see the individual core directories for exact terms.
+The emulator core code within this repository retains the original licenses of their respective authors. Please see the individual core directories for exact terms.
+
+The custom `yage_libretro` wrappers in the `native/` directory are licensed under the GNU General Public License v2 (GPLv2).
