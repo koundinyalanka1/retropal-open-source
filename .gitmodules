@@ -10,3 +10,6 @@
 [submodule "cores/genesis_plus_gx"]
 	path = cores/genesis_plus_gx
 	url = https://github.com/libretro/Genesis-Plus-GX.git
+[submodule "native/rcheevos"]
+	path = native/rcheevos
+	url = https://github.com/RetroAchievements/rcheevos.git

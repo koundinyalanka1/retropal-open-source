@@ -1,12 +1,12 @@
 # RetroPal Open Source Components
 
-This repository contains the source code, build scripts, native wrappers, and modifications for the open-source emulator cores used by the **RetroPal** Android application. 
+This repository contains the full source code, build scripts, native wrappers, and Flutter FFI bindings for the open-source emulator cores used by the **RetroPal** Android/Flutter application. 
 
-In compliance with the GNU General Public License (GPL) and other applicable open-source licenses, we are providing the source code and build instructions used to compile the emulator cores bundled with RetroPal.
+In compliance with the GNU General Public License (GPL) and other open-source licenses, we are providing the complete "emulator engine" stack used to interact with the GPL-licensed cores bundled with RetroPal. By open-sourcing the C/C++ interface wrappers and the Dart API bindings that link against them, we ensure full compliance with the GPL's boundary requirements.
 
 ## Included Cores & Upstream Sources
 
-The following emulator cores are used. Source code for each can be found in the `cores/` directory, which link to their original upstream repositories:
+The following emulator cores are used. Source code for each can be found in the `cores/` directory, which link to their original upstream repositories via Git Submodules:
 
 * **mGBA** (GB/GBC/GBA)
   * Upstream: [https://github.com/mgba-emu/mgba.git](https://github.com/mgba-emu/mgba.git)
@@ -21,16 +21,24 @@ The following emulator cores are used. Source code for each can be found in the 
   * Upstream: [https://github.com/libretro/libretro-fceumm.git](https://github.com/libretro/libretro-fceumm.git)
   * License: GNU General Public License v2 (GPL-2.0)
 
-## YAGE Libretro Wrappers
-To interface the Dart/Flutter frontend of RetroPal with the C/C++ libretro cores, this repository also includes the custom `yage_libretro` bindings (`native/yage_libretro.c` and `native/yage_libretro.h`).
+## YAGE Libretro Wrappers & Dart FFI
 
-These files are provided under the GPLv2 license to comply with the copyleft requirements of the FCEUmm core and the GPL components of the other cores they dynamically link against.
+To interface the Dart/Flutter frontend of RetroPal with the C/C++ libretro cores, this repository also includes the custom `yage_core` stack:
+
+1. **Native C/C++ Wrappers (`native/`)**
+   Contains the `yage_libretro.c/h` bindings designed to safely load libretro cores, intercept audio and video via ANativeWindow for zero-copy Android rendering, and handle emulator save states.
+   Additionally, it includes `yage_rcheevos.c/h` and the `rcheevos` library as a submodule to provide RetroAchievements integration at the emulation-layer.
+
+2. **Dart FFI Bindings (`lib_core/`)**
+   Contains the Flutter/Dart implementations (`mgba_bindings.dart`, `rcheevos_bindings.dart`, etc.) that load the resulting `.so` library via Dart `dart:ffi`.
+
+These files are provided under the GPLv2 license to comply with the copyleft requirements of the FCEUmm core and the GPL components they dynamically load during initialization.
 
 ## Scope of this Repository
 
-**Please note:** This repository *only* contains the source code, build scripts, and native wrappers for the open-source emulator cores. 
+**Please note:** This repository *only* contains the source code, build scripts, native wrappers, and Dart API bindings for the open-source emulator subsystems. 
 
-The proprietary Android/Flutter application code (Dart files), user interfaces, art assets, and related cloud services of RetroPal are **not** part of this repository. This repository exists solely to satisfy the open-source licensing requirements of the underlying emulator engines.
+The proprietary Flutter application code (UI overlays, cloud syncing, library management, art assets, routing, gamepads, etc.) of RetroPal is **not** part of this repository. This repository exists solely to satisfy the open-source licensing requirements of the underlying emulator engines.
 
 ## Build Instructions (Android)
 
@@ -45,10 +53,10 @@ A complete build script used by RetroPal is provided in `scripts/build_libretro_
    ```
 3. Compiled `.so` libraries will be output to your specified `JNI_LIBS` directory and verified for 16 KB page-size alignment.
 
-Alternatively, you can fetch the pre-built nightly binaries automatically using the provided `scripts/fetch_libretro_cores.sh` script.
+To build the `yage_core` custom shared wrapper library itself, you can use the `CMakeLists.txt` provided in the `native/` folder alongside the standard Android CMake toolchain.
 
 ## License
 
-The emulator core code within this repository retains the original licenses of their respective authors. Please see the individual core directories for exact terms.
+The code within this repository retains the original licenses of their respective authors. Please see the individual core directories for exact terms.
 
-The custom `yage_libretro` wrappers in the `native/` directory are licensed under the GNU General Public License v2 (GPLv2).
+The custom `yage_core` wrappers in the `native/` directory and FFI interfaces in `lib_core/` are licensed under the GNU General Public License v2 (GPLv2).
