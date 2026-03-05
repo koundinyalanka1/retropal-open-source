@@ -1,0 +1,12 @@
+[submodule "cores/fceumm"]
+	path = cores/fceumm
+	url = https://github.com/libretro/libretro-fceumm.git
+[submodule "cores/snes9x2010"]
+	path = cores/snes9x2010
+	url = https://github.com/libretro/snes9x2010.git
+[submodule "cores/mgba"]
+	path = cores/mgba
+	url = https://github.com/mgba-emu/mgba.git
+[submodule "cores/genesis_plus_gx"]
+	path = cores/genesis_plus_gx
+	url = https://github.com/libretro/Genesis-Plus-GX.git
